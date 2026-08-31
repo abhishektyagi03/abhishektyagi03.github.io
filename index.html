@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhishek Tyagi - Data Analyst Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #FF6B35;
+            --secondary-color: #5C2E8C;
+            --accent-color: #FFD60A;
+            --text-dark: #1a202c;
+            --text-light: #f7fafc;
+            --bg-light: #f7fafc;
+            --bg-dark: #1a202c;
+            --card-light: #ffffff;
+            --card-dark: #2d3748;
+            --border-color: #e2e8f0;
+        }
+
+        body.dark-mode {
+            --text-dark: #f7fafc;
+            --text-light: #1a202c;
+            --bg-light: #1a202c;
+            --bg-dark: #0f1419;
+            --card-light: #2d3748;
+            --card-dark: #1a202c;
+            --border-color: #4a5568;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            line-height: 1.6;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--card-light);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .admin-btn {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .admin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .theme-toggle {
+            cursor: pointer;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.2) rotate(20deg);
+        }
+
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -100px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .profile-photo-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-photo {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .upload-overlay {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: var(--accent-color);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            color: #1a202c;
+        }
+
+        .upload-overlay:hover {
+            transform: scale(1.1);
+            background: #FFC700;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: #1a202c;
+            box-shadow: 0 10px 30px rgba(255, 214, 10, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 214, 10, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        .about {
+            background: var(--bg-light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            opacity: 0.8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-box {
+            background: var(--card-light);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--text-dark);
+            margin-top: 0.5rem;
+            opacity: 0.7;
+        }
+
+        .skills {
+            background: var(--card-light);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.15);
+        }
+
+        .skill-category h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .projects {
+            background: var(--bg-light);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-light);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid var(--border-color);
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(255, 107, 53, 0.3);
+            border-color: var(--primary-color);
+        }
+
+        .project-delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4444;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover .project-delete-btn {
+            display: flex;
+        }
+
+        .project-delete-btn:hover {
+            background: #cc0000;
+            transform: scale(1.1);
+        }
+
+        .project-image-container {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-image.placeholder {
+            font-size: 3rem;
+        }
+
+        .upload-btn-small {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: var(--accent-color);
+            color: #1a202c;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .project-image-container:hover .upload-btn-small {
+            opacity: 1;
+        }
+
+        .upload-btn-small:hover {
+            background: #FFC700;
+            transform: scale(1.1);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .project-description {
+            color: var(--text-dark);
+            opacity: 0.7;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .project-tag {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(92, 46, 140, 0.1));
+            color: var(--primary-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid var(--primary-color);
+        }
+
+        .certificates {
+            background: var(--card-light);
+        }
+
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .cert-card {
+            background: var(--bg-light);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.2);
+        }
+
+        .cert-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .cert-content {
+            padding: 1.5rem;
+        }
+
+        .cert-content h3 {
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-date {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .cert-delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4444;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .cert-card:hover .cert-delete-btn {
+            display: flex;
+        }
+
+        .contact {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+        }
+
+        .contact h2 {
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .contact-btn {
+            padding: 15px 30px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-btn:hover {
+            background: white;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        footer {
+            background: var(--card-light);
+            color: var(--text-dark);
+            text-align: center;
+            padding: 2rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        /* Admin Panel Styles */
+        .admin-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            overflow-y: auto;
+        }
+
+        .admin-modal.active {
+            display: block;
+        }
+
+        .admin-content {
+            background-color: var(--card-light);
+            margin: 30px auto;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 700px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .admin-content h2 {
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .close-admin {
+            color: var(--text-dark);
+            float: right;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-admin:hover {
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .admin-tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            font-size: 1rem;
+        }
+
+        .admin-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .admin-tab-content {
+            display: none;
+        }
+
+        .admin-tab-content.active {
+            display: block;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .tag-input-container {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+            padding: 0.5rem;
+            background: var(--bg-light);
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            min-height: 45px;
+        }
+
+        .tag-badge {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 0.5rem 0.8rem;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .tag-badge .remove-tag {
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .tag-badge .remove-tag:hover {
+            opacity: 0.7;
+        }
+
+        .tag-input {
+            border: none;
+            background: transparent;
+            color: var(--text-dark);
+            padding: 0.5rem;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .tag-input:focus {
+            outline: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-content {
+                width: 95%;
+                margin: 20px auto;
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-in;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(92, 46, 140, 0.1));
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            color: var(--text-dark);
+        }
+
+        .add-more-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .add-more-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">AT</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#certificates">Certificates</a>
+            <a href="#contact">Contact</a>
+            <button class="admin-btn" onclick="openAdminPanel()">⚙️ Manage</button>
+            <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">🌙</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="profile-photo-container">
+                <img id="heroPhoto" class="hero-photo" src="" alt="Abhishek Tyagi" style="display:none;">
+                <div id="photoPlaceholder" class="hero-photo" style="font-size: 4rem; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.2);">👤</div>
+                <div class="upload-overlay" onclick="document.getElementById('profilePhotoInput').click()" title="Upload Profile Photo">
+                    📷
+                </div>
+            </div>
+            <h1>Abhishek Tyagi</h1>
+            <p>Data Analyst | Business Intelligence Specialist</p>
+            <div class="tagline">Transforming Data Into Actionable Insights | 50+ Projects in Excel, SQL, Power BI, Python & ML</div>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <input type="file" id="profilePhotoInput" accept="image/*" onchange="uploadProfilePhoto(event)">
+
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Data-Driven Decision Maker</h2>
+                    <p>I'm a passionate Data Analyst with expertise in turning complex datasets into meaningful business insights. With a strong foundation in data visualization, statistical analysis, and business intelligence, I help organizations make informed decisions.</p>
+                    <p>My journey in data analytics has equipped me with proficiency across multiple platforms and programming languages, allowing me to tackle diverse analytical challenges and deliver comprehensive solutions.</p>
+                    <p>Whether it's building interactive dashboards, conducting statistical analysis, or developing predictive models, I bring dedication and precision to every project.</p>
+                </div>
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Projects Completed</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">6</div>
+                        <div class="stat-label">Tools Mastered</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Dedicated</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">Skills & Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>📊 Data Visualization</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">Tableau</span>
+                        <span class="skill-tag">Excel</span>
+                        <span class="skill-tag">Google Sheets</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>🗄️ Databases & SQL</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">SQL Server</span>
+                        <span class="skill-tag">Query Writing</span>
+                        <span class="skill-tag">Data Modeling</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>🐍 Programming</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Pandas</span>
+                        <span class="skill-tag">NumPy</span>
+                        <span class="skill-tag">Matplotlib</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>🤖 Machine Learning</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Regression</span>
+                        <span class="skill-tag">Classification</span>
+                        <span class="skill-tag">Clustering</span>
+                        <span class="skill-tag">Predictive Modeling</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>📈 Analytics</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Statistical Analysis</span>
+                        <span class="skill-tag">Data Cleaning</span>
+                        <span class="skill-tag">KPI Tracking</span>
+                        <span class="skill-tag">Reporting</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>🎯 Soft Skills</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Problem Solving</span>
+                        <span class="skill-tag">Communication</span>
+                        <span class="skill-tag">Team Work</span>
+                        <span class="skill-tag">Leadership</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            
+            <div class="info-box">
+                💡 <strong>Click the camera icon (📷) on any project card to upload dashboard images!</strong>
+            </div>
+
+            <div class="projects-grid" id="projectsContainer">
+                <!-- Projects will be loaded here -->
+            </div>
+
+            <div id="additionalProjectsContainer"></div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="add-more-btn" onclick="openAdminPanel(); switchTab('projects')">+ Add More Projects</button>
+            </div>
+
+            <div style="margin-top: 3rem; text-align: center; padding: 2rem; background: var(--card-light); border-radius: 12px; border: 2px solid var(--primary-color);">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">💡 50+ Projects Portfolio</h3>
+                <p style="margin-bottom: 1.5rem; color: var(--text-dark); opacity: 0.8;">Beyond these featured dashboards, I've completed 50+ projects across various domains including:</p>
+                <div class="skill-tags" style="justify-content: center;">
+                    <span class="skill-tag">Excel Analytics</span>
+                    <span class="skill-tag">SQL Queries</span>
+                    <span class="skill-tag">Python Scripts</span>
+                    <span class="skill-tag">ML Models</span>
+                    <span class="skill-tag">Dashboards</span>
+                    <span class="skill-tag">Reports</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="certificates" id="certificates">
+        <div class="container">
+            <h2 class="section-title">Certifications & Awards</h2>
+
+            <div class="info-box">
+                💡 <strong>Click "⚙️ Manage" button to add your certificates!</strong>
+            </div>
+
+            <div class="certificates-grid" id="certificatesContainer">
+                <!-- Certificates will be loaded here -->
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="add-more-btn" onclick="openAdminPanel(); switchTab('certificates')">+ Add Certificate</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Let's Connect</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem; opacity: 0.95;">I'd love to discuss your data challenges and how I can help. Reach out through any of these channels.</p>
+            <div class="contact-buttons">
+                <a href="https://github.com/abhishektyagi03" class="contact-btn" target="_blank">
+                    <span>🔗</span> GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/abhishek-tyagi-542877273" class="contact-btn" target="_blank">
+                    <span>💼</span> LinkedIn
+                </a>
+                <a href="mailto:abhishek@example.com" class="contact-btn">
+                    <span>✉️</span> Email Me
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Abhishek Tyagi | Data Analyst & Business Intelligence Specialist</p>
+        <p style="margin-top: 1rem; opacity: 0.7;">Built with passion for data-driven insights 📊</p>
+    </footer>
+
+    <!-- Admin Panel Modal -->
+    <div class="admin-modal" id="adminModal">
+        <div class="admin-content">
+            <span class="close-admin" onclick="closeAdminPanel()">&times;</span>
+            <h2>📊 Portfolio Manager</h2>
+
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="switchTab('projects')">+ Projects</button>
+                <button class="admin-tab" onclick="switchTab('certificates')">Certificates</button>
+            </div>
+
+            <!-- Add New Projects Tab -->
+            <div id="projects-tab" class="admin-tab-content active">
+                <form onsubmit="addProject(event)">
+                    <div class="form-group">
+                        <label>Project Name *</label>
+                        <input type="text" id="projectName" placeholder="e.g., Sales Analytics Dashboard" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description *</label>
+                        <textarea id="projectDesc" placeholder="Describe your project..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Project Tags (Press Enter to add)</label>
+                        <div class="tag-input-container" id="projectTagsContainer">
+                            <input type="text" class="tag-input" id="projectTagInput" placeholder="Add tags...">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Project Image</label>
+                        <input type="file" id="projectImage" accept="image/*">
+                        <small>Click image on project card to upload later</small>
+                    </div>
+
+                    <button type="submit" class="btn-submit">✅ Add Project</button>
+                </form>
+            </div>
+
+            <!-- Certificates Tab -->
+            <div id="certificates-tab" class="admin-tab-content">
+                <form onsubmit="addCertificate(event)">
+                    <div class="form-group">
+                        <label>Certificate Name *</label>
+                        <input type="text" id="certName" placeholder="e.g., Power BI Expert Certification" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Issuing Organization *</label>
+                        <input type="text" id="certOrg" placeholder="e.g., Microsoft, Google, Coursera" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date Received *</label>
+                        <input type="date" id="certDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Certificate Image</label>
+                        <input type="file" id="certImage" accept="image/*">
+                    </div>
+
+                    <button type="submit" class="btn-submit">✅ Add Certificate</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Original 6 projects
+        const originalProjects = [
+            {
+                id: 1,
+                name: 'Mission Moon Dashboard',
+                description: 'Comprehensive analysis of lunar missions from 1958-2023, tracking mission outcomes and success rates by country.',
+                tags: ['Power BI', 'Data Analysis', 'Visualization'],
+                emoji: '🌙',
+                image: null
+            },
+            {
+                id: 2,
+                name: 'Retailer Market Sales',
+                description: 'Multi-region sales analysis with segment breakdown, category performance, and ship mode optimization insights.',
+                tags: ['Power BI', 'Regional Analysis', 'Sales'],
+                emoji: '🏪',
+                image: null
+            },
+            {
+                id: 3,
+                name: 'Video Game Sales Dashboard',
+                description: 'Global gaming industry analysis including top games, platform performance, and genre trends across regions.',
+                tags: ['Power BI', 'Gaming', 'Trends'],
+                emoji: '🎮',
+                image: null
+            },
+            {
+                id: 4,
+                name: 'Coca-Cola Retailer Analysis',
+                description: 'Beverage brand performance metrics across different retailers and regions with detailed sales breakdowns.',
+                tags: ['Power BI', 'Beverage', 'Retail'],
+                emoji: '🥤',
+                image: null
+            },
+            {
+                id: 5,
+                name: 'Food & Beverage Sales Analysis',
+                description: 'Comprehensive F&B industry dashboard analyzing sales trends, channel performance, and product category insights.',
+                tags: ['Power BI', 'F&B Sector', 'Analytics'],
+                emoji: '🍔',
+                image: null
+            },
+            {
+                id: 6,
+                name: 'ODI Cricket Dashboard',
+                description: 'Cricket statistics and match analysis including player performance, highest scores, and career trends in ODI cricket.',
+                tags: ['Power BI', 'Sports', 'Statistics'],
+                emoji: '🏏',
+                image: null
+            }
+        ];
+
+        let projectTags = [];
+        let additionalProjects = [];
+        let certificates = [];
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.querySelector('.theme-toggle').textContent = '☀️';
+            }
+
+            loadSavedImages();
+            loadAdditionalProjects();
+            loadCertificates();
+            renderAllProjects();
+            renderCertificates();
+
+            // Tag input for projects
+            document.getElementById('projectTagInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const tag = this.value.trim();
+                    if (tag && !projectTags.includes(tag)) {
+                        projectTags.push(tag);
+                        this.value = '';
+                        renderProjectTags();
+                    }
+                }
+            });
+        });
+
+        function toggleTheme() {
+            const body = document.body;
+            const themeToggle = document.querySelector('.theme-toggle');
+            body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', body.classList.contains('dark-mode') ? 'dark' : 'light');
+            themeToggle.textContent = body.classList.contains('dark-mode') ? '☀️' : '🌙';
+        }
+
+        function openAdminPanel() {
+            document.getElementById('adminModal').classList.add('active');
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminModal').classList.remove('active');
+            projectTags = [];
+            resetProjectForm();
+        }
+
+        function resetProjectForm() {
+            document.getElementById('projectName').value = '';
+            document.getElementById('projectDesc').value = '';
+            document.getElementById('projectImage').value = '';
+            projectTags = [];
+            document.getElementById('projectTagsContainer').innerHTML = '<input type="text" class="tag-input" id="projectTagInput" placeholder="Add tags...">';
+            document.getElementById('projectTagInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const tag = this.value.trim();
+                    if (tag && !projectTags.includes(tag)) {
+                        projectTags.push(tag);
+                        this.value = '';
+                        renderProjectTags();
+                    }
+                }
+            });
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.admin-tab-content').forEach(t => t.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tab + '-tab').classList.add('active');
+        }
+
+        function renderProjectTags() {
+            const container = document.getElementById('projectTagsContainer');
+            container.innerHTML = '';
+            projectTags.forEach(tag => {
+                const badge = document.createElement('div');
+                badge.className = 'tag-badge';
+                badge.innerHTML = `${tag} <span class="remove-tag" onclick="removeProjectTag('${tag}')">×</span>`;
+                container.appendChild(badge);
+            });
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'tag-input';
+            input.id = 'projectTagInput';
+            input.placeholder = 'Add tags...';
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const tag = this.value.trim();
+                    if (tag && !projectTags.includes(tag)) {
+                        projectTags.push(tag);
+                        this.value = '';
+                        renderProjectTags();
+                    }
+                }
+            });
+            container.appendChild(input);
+        }
+
+        function removeProjectTag(tag) {
+            projectTags = projectTags.filter(t => t !== tag);
+            renderProjectTags();
+        }
+
+        function addProject(e) {
+            e.preventDefault();
+            const project = {
+                id: Date.now(),
+                name: document.getElementById('projectName').value,
+                description: document.getElementById('projectDesc').value,
+                tags: projectTags,
+                emoji: '🚀',
+                image: null
+            };
+
+            const fileInput = document.getElementById('projectImage');
+            if (fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    project.image = ev.target.result;
+                    additionalProjects.push(project);
+                    localStorage.setItem('additionalProjects', JSON.stringify(additionalProjects));
+                    renderAllProjects();
+                    closeAdminPanel();
+                    alert('✅ Project added successfully!');
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                additionalProjects.push(project);
+                localStorage.setItem('additionalProjects', JSON.stringify(additionalProjects));
+                renderAllProjects();
+                closeAdminPanel();
+                alert('✅ Project added successfully!');
+            }
+        }
+
+        function renderAllProjects() {
+            const container = document.getElementById('projectsContainer');
+            container.innerHTML = '';
+
+            // Render original 6 projects
+            originalProjects.forEach(project => {
+                const card = createProjectCard(project);
+                container.appendChild(card);
+            });
+
+            // Render additional projects
+            renderAdditionalProjects();
+        }
+
+        function renderAdditionalProjects() {
+            loadAdditionalProjects();
+            const container = document.getElementById('additionalProjectsContainer');
+            container.innerHTML = '';
+
+            if (additionalProjects.length > 0) {
+                const gridDiv = document.createElement('div');
+                gridDiv.className = 'projects-grid';
+                
+                additionalProjects.forEach(project => {
+                    const card = createProjectCard(project, true);
+                    gridDiv.appendChild(card);
+                });
+
+                container.appendChild(gridDiv);
+            }
+        }
+
+        function createProjectCard(project, isAdditional = false) {
+            const card = document.createElement('div');
+            card.className = 'project-card fade-in';
+            card.innerHTML = `
+                <div class="project-image-container" id="project-img-${project.id}">
+                    ${project.image ? `<img src="${project.image}" class="project-image" alt="${project.name}">` : `<div class="project-image placeholder">${project.emoji}</div>`}
+                    <button class="upload-btn-small" onclick="uploadProjectImageDynamic(event, ${project.id})">📷</button>
+                </div>
+                <input type="file" id="projectImg-${project.id}" accept="image/*" style="display:none;" onchange="updateProjectImageDynamic(event, ${project.id}, ${isAdditional})">
+                <div class="project-content">
+                    <h3>${project.name}</h3>
+                    <p class="project-description">${project.description}</p>
+                    <div class="project-tags">
+                        ${project.tags.map(tag => `<span class="project-tag">${tag}</span>`).join('')}
+                    </div>
+                </div>
+                ${isAdditional ? `<button class="project-delete-btn" onclick="deleteProject(${project.id})">🗑️</button>` : ''}
+            `;
+            return card;
+        }
+
+        function deleteProject(id) {
+            if (confirm('Are you sure? This action cannot be undone.')) {
+                additionalProjects = additionalProjects.filter(p => p.id !== id);
+                localStorage.setItem('additionalProjects', JSON.stringify(additionalProjects));
+                renderAdditionalProjects();
+            }
+        }
+
+        function uploadProjectImageDynamic(e, id) {
+            e.preventDefault();
+            document.getElementById(`projectImg-${id}`).click();
+        }
+
+        function updateProjectImageDynamic(e, id, isAdditional = false) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    if (isAdditional) {
+                        const project = additionalProjects.find(p => p.id === id);
+                        if (project) {
+                            project.image = ev.target.result;
+                            localStorage.setItem('additionalProjects', JSON.stringify(additionalProjects));
+                            renderAdditionalProjects();
+                        }
+                    } else {
+                        const project = originalProjects.find(p => p.id === id);
+                        if (project) {
+                            project.image = ev.target.result;
+                            localStorage.setItem('originalProjectsImages', JSON.stringify(originalProjects));
+                            renderAllProjects();
+                        }
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function loadAdditionalProjects() {
+            const saved = localStorage.getItem('additionalProjects');
+            additionalProjects = saved ? JSON.parse(saved) : [];
+        }
+
+        function loadOriginalProjectsImages() {
+            const saved = localStorage.getItem('originalProjectsImages');
+            if (saved) {
+                const savedImages = JSON.parse(saved);
+                savedImages.forEach((savedProject, index) => {
+                    if (originalProjects[index]) {
+                        originalProjects[index].image = savedProject.image;
+                    }
+                });
+            }
+        }
+
+        function addCertificate(e) {
+            e.preventDefault();
+            const certificate = {
+                id: Date.now(),
+                name: document.getElementById('certName').value,
+                org: document.getElementById('certOrg').value,
+                date: document.getElementById('certDate').value,
+                image: null
+            };
+
+            const fileInput = document.getElementById('certImage');
+            if (fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    certificate.image = ev.target.result;
+                    certificates.push(certificate);
+                    localStorage.setItem('certificates', JSON.stringify(certificates));
+                    renderCertificates();
+                    closeAdminPanel();
+                    alert('✅ Certificate added successfully!');
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                certificates.push(certificate);
+                localStorage.setItem('certificates', JSON.stringify(certificates));
+                renderCertificates();
+                closeAdminPanel();
+                alert('✅ Certificate added successfully!');
+            }
+
+            document.getElementById('certName').value = '';
+            document.getElementById('certOrg').value = '';
+            document.getElementById('certDate').value = '';
+        }
+
+        function renderCertificates() {
+            loadCertificates();
+            const container = document.getElementById('certificatesContainer');
+            container.innerHTML = '';
+
+            certificates.forEach(cert => {
+                const card = document.createElement('div');
+                card.className = 'cert-card fade-in';
+                const dateObj = new Date(cert.date);
+                const formattedDate = dateObj.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+                
+                card.innerHTML = `
+                    <div style="position: relative; overflow: hidden;">
+                        ${cert.image ? `<img src="${cert.image}" class="cert-image" alt="${cert.name}">` : `<div class="cert-image" style="display: flex; align-items: center; justify-content: center; font-size: 2rem;">🏆</div>`}
+                        <button class="cert-delete-btn" onclick="deleteCertificate(${cert.id})">🗑️</button>
+                    </div>
+                    <div class="cert-content">
+                        <h3>${cert.name}</h3>
+                        <p style="color: var(--text-dark); opacity: 0.7; margin-bottom: 0.5rem;">${cert.org}</p>
+                        <div class="cert-date">${formattedDate}</div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function deleteCertificate(id) {
+            if (confirm('Are you sure? This action cannot be undone.')) {
+                certificates = certificates.filter(c => c.id !== id);
+                localStorage.setItem('certificates', JSON.stringify(certificates));
+                renderCertificates();
+            }
+        }
+
+        function loadCertificates() {
+            const saved = localStorage.getItem('certificates');
+            certificates = saved ? JSON.parse(saved) : [];
+        }
+
+        function uploadProfilePhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById('heroPhoto');
+                    const placeholder = document.getElementById('photoPlaceholder');
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                    placeholder.style.display = 'none';
+                    localStorage.setItem('profilePhoto', e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function loadSavedImages() {
+            const profilePhoto = localStorage.getItem('profilePhoto');
+            if (profilePhoto) {
+                const img = document.getElementById('heroPhoto');
+                const placeholder = document.getElementById('photoPlaceholder');
+                img.src = profilePhoto;
+                img.style.display = 'block';
+                placeholder.style.display = 'none';
+            }
+            loadOriginalProjectsImages();
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const observeElements = () => {
+            document.querySelectorAll('.project-card, .skill-category, .stat-box, .cert-card').forEach(el => {
+                observer.observe(el);
+            });
+        };
+
+        setTimeout(observeElements, 100);
+    </script>
+</body>
+</html>
